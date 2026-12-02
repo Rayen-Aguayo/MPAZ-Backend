@@ -16,9 +16,13 @@ public class Pregunta {
 
     private Long unidadId;
     private String texto;
+    @Column(name = "alternativa_a")
     private String alternativaA;
+    @Column(name = "alternativa_b")
     private String alternativaB;
+    @Column(name = "alternativa_c")
     private String alternativaC;
+    @Column(name = "alternativa_d")
     private String alternativaD;
     /** 0 = A, 1 = B, 2 = C, 3 = D */
     private Integer correcta;
