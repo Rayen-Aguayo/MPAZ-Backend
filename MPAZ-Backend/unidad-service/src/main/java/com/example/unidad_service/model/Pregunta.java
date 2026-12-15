@@ -19,7 +19,7 @@ public class Pregunta {
     @Column(name = "alternativa_a")
     private String alternativaA;
     @Column(name = "alternativa_b")
-    private String alternativaB;
+    private Strigit --no-pager diff --stat --ignore-space-at-eol -- . ':(exclude)*/target/*'ng alternativaB;
     @Column(name = "alternativa_c")
     private String alternativaC;
     @Column(name = "alternativa_d")
