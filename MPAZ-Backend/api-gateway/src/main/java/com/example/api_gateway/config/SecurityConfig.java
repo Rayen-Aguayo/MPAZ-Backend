@@ -41,7 +41,8 @@ public class SecurityConfig {
                 .pathMatchers("/internal/**").denyAll()
 
                 // AUTH
-                .pathMatchers(HttpMethod.POST, "/auth/login", "/auth/register").permitAll()
+                .pathMatchers(HttpMethod.POST, "/auth/login", "/auth/register", "/auth/recuperar").permitAll()
+                .pathMatchers(HttpMethod.PUT, "/auth/perfil").authenticated()
                 .pathMatchers("/auth/estudiantes/**").hasAnyRole("DOCENTE", "UTP")
 
                 // UNIDADES: leen todos los roles, escribe solo UTP

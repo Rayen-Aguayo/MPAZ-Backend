@@ -5,6 +5,8 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -13,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.auth_service.dto.LoginRequest;
 import com.example.auth_service.dto.LoginResponse;
+import com.example.auth_service.dto.PerfilRequest;
+import com.example.auth_service.dto.RecuperarRequest;
 import com.example.auth_service.dto.RegistroRequest;
 import com.example.auth_service.dto.UsuarioDto;
 import com.example.auth_service.service.AuthService;
@@ -42,5 +46,19 @@ public class AuthController {
     @GetMapping("/estudiantes")
     public List<UsuarioDto> estudiantes(@RequestParam(required = false) String curso) {
         return service.estudiantes(curso);
+    }
+
+    /** Pública: restablece la clave si usuario y nombre coinciden. */
+    @PostMapping("/recuperar")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void recuperar(@Valid @RequestBody RecuperarRequest request) {
+        service.recuperarClave(request);
+    }
+
+    /** Cualquier rol autenticado: modifica su propio perfil (el id lo pone el gateway). */
+    @PutMapping("/perfil")
+    public UsuarioDto perfil(@RequestHeader("X-User-Id") Long usuarioId,
+                             @Valid @RequestBody PerfilRequest request) {
+        return service.actualizarPerfil(usuarioId, request);
     }
 }
